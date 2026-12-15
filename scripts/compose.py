@@ -11,6 +11,7 @@ boxes={
  'hop5_do':('1c6997ce',2,[(267,356,404,702),(404,524,404,711)]),
  'hop6_nau_do':('2be7f57c',2,[(284,364,396,689),(409,498,391,698)]),
 }
+LOGO={'hop1_xanh':(0,0,120,150),'hop2_go_kinh':(0,0,100,128),'hop5_do':(0,0,150,195),'hop6_nau_do':(0,0,150,195)}
 def deskew(im):
     a=np.array(im)[:,:,3]>128; H=a.shape[0]; ys=[];cs=[]
     for y in list(range(int(H*.05),int(H*.2)))+list(range(int(H*.55),int(H*.85))):
@@ -25,6 +26,9 @@ for b in bottles:
 os.makedirs('out',exist_ok=True)
 for bn,(f,s,slots) in boxes.items():
     base=Image.open(U+f+'-image.jpg').convert('RGB')
+    if bn in LOGO:
+        from PIL import ImageDraw
+        ImageDraw.Draw(base).rectangle(LOGO[bn],fill=(255,255,255))
     base=base.resize((base.width*s,base.height*s),Image.LANCZOS).convert('RGBA')
     for b in bottles:
         canvas=base.copy()
