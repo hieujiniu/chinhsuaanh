@@ -7,7 +7,7 @@ boxes={
  'hop1_xanh':('a96fdf46',3,[(177,267,273,507),(307,383,273,510)]),
  'hop2_go_kinh':('1e7671e2',3,[(175,226,166,421),(261,324,155,424)]),
  'hop3_da_nau':('1a6d26d0',3,[(194,256,82,385),(310,382,94,397)]),
- 'hop4_go_nho':('ae6adf80',6,[(132,154,77,166),(171,192,77,166)]),
+ 'hop4_go_nho':('ae6adf80',6,[(132,154,77,166),(171,192,77,166),(38,57,80,163,'glass'),(71,86,80,163,'glass')]),
  'hop5_do':('1c6997ce',2,[(267,356,404,702),(404,524,404,711)]),
  'hop6_nau_do':('2be7f57c',2,[(284,364,396,689),(409,498,391,698)]),
 }
@@ -33,9 +33,10 @@ for bn,(f,s,slots) in boxes.items():
     for b in bottles:
         canvas=base.copy()
         c=cut[b]
-        sc=min(min((yb-yt)*s*0.93/c.height,(x1-x0)*s*(1.0 if bn=='hop3_da_nau' else 1.25)/c.width) for (x0,x1,yt,yb) in slots)
-        for (x0,x1,yt,yb) in slots:
-            x0,x1,yt,yb=[v*s for v in (x0,x1,yt,yb)]
+        sc=min(min((sl[3]-sl[2])*s*0.93/c.height,(sl[1]-sl[0])*s*(1.0 if bn=='hop3_da_nau' else 1.25)/c.width) for sl in slots)
+        for sl in slots:
+            glass=len(sl)>4
+            x0,x1,yt,yb=[v*s for v in sl[:4]]
             sw,sh=x1-x0,yb-yt
             bw,bh=max(1,int(c.width*sc)),max(1,int(c.height*sc))
             bi=c.resize((bw,bh),Image.LANCZOS)
@@ -46,6 +47,8 @@ for bn,(f,s,slots) in boxes.items():
             pad=int(bw*0.3); shc=Image.new('RGBA',(bw+2*pad,bh+2*pad),(0,0,0,0)); shc.paste(sh_im,(pad,pad))
             shc=shc.filter(ImageFilter.GaussianBlur(bw*0.08))
             canvas.alpha_composite(shc,(px-pad+int(bw*0.08),py-pad+int(bw*0.04)))
+            if glass:
+                bi=bi.copy(); bi.putalpha(bi.split()[3].point(lambda v:int(v*0.8)))
             canvas.alpha_composite(bi,(px,py))
         os.makedirs(f'out/{b}',exist_ok=True)
         canvas.convert('RGB').save(f'out/{b}/{b}_{bn}.jpg',quality=93)
