@@ -4,7 +4,7 @@ from PIL import Image
 IMG = sys.argv[1]; OUT = sys.argv[2]
 items = [
  ("1671","La Chèvre d’Or Brandy XO – Dê Vàng","Brandy XO · Rượu linh vật",3500000),
- ("XR21","Johnnie Walker XR 21 Năm – Hộp quà Tết 2027","Blended Scotch Whisky · Hộp quà Tết 2027",None),
+ ("XR21","Johnnie Walker XR 21 Năm – Hộp quà Tết 2027","Blended Scotch Whisky 21 năm · 750ml · Hộp quà Tết 2027",3550000),
  ("2052","Mortlach 12YO – Hộp quà Tết 2027","Single Malt Scotch Whisky · Hộp quà Tết 2027",2500000),
  ("1810","Glenfiddich 18 Năm – Hộp quà Tết 2027","Single Malt Scotch Whisky · Hộp quà Tết 2027",2900000),
  ("752","Chivas 12 Box 2027","Chivas Regal 12 năm · 750ml · 40% · Hộp quà Tết 2027",800000),
@@ -75,7 +75,7 @@ Email: ruoucucminh@gmail.com · Website: ruoungoaicucminh.com</div></div>
 <table><tr><th>STT</th><th>Hình ảnh</th><th>Tên sản phẩm</th><th>Đơn giá (VNĐ)</th></tr>{rows}</table>
 <div class=notes>
 <b>Ghi chú:</b><br>
-• Đơn giá theo giá niêm yết trên website ruoungoaicucminh.com ngày 15/12/2026. Đơn số lượng lớn có giá sỉ, vui lòng liên hệ để được báo giá tốt nhất.<br>
+• Đơn giá áp dụng ngày 15/12/2026. Đơn số lượng lớn có giá sỉ, vui lòng liên hệ để được báo giá tốt nhất.<br>
 • Hàng chính hãng, có xuất hóa đơn đầy đủ. Giao nhanh tại Đà Nẵng, giao hàng toàn quốc.<br>
 • Mở cửa 7:00 – 22:00 mỗi ngày. Ngoài giờ, liên hệ Hotline/Zalo để được hỗ trợ.
 </div>

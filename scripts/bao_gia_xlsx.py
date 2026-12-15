@@ -9,7 +9,7 @@ IMG, OUT, TMP = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(TMP, exist_ok=True)
 items = [
  ("1671","La Chèvre d’Or Brandy XO – Dê Vàng","Brandy XO · Rượu linh vật",3500000),
- ("XR21","Johnnie Walker XR 21 Năm – Hộp quà Tết 2027","Blended Scotch Whisky · Hộp quà Tết 2027",None),
+ ("XR21","Johnnie Walker XR 21 Năm – Hộp quà Tết 2027","Blended Scotch Whisky 21 năm · 750ml · Hộp quà Tết 2027",3550000),
  ("2052","Mortlach 12YO – Hộp quà Tết 2027","Single Malt Scotch Whisky · Hộp quà Tết 2027",2500000),
  ("1810","Glenfiddich 18 Năm – Hộp quà Tết 2027","Single Malt Scotch Whisky · Hộp quà Tết 2027",2900000),
  ("752","Chivas 12 Box 2027","Chivas Regal 12 năm · 750ml · 40% · Hộp quà Tết 2027",800000),
@@ -94,11 +94,14 @@ for n, (pid, name, desc, price) in enumerate(items, 1):
         from openpyxl.drawing.xdr import XDRPositiveSize2D
         from openpyxl.utils.units import pixels_to_EMU
         offx = (98 - x.width) / 2; offy = (82 - x.height) / 2
-        x.anchor = OneCellAnchor(_from=AnchorMarker(col=1, colOff=pixels_to_EMU(int(max(offx, 2))), row=r-1, rowOff=pixels_to_EMU(int(max(offy, 2)))),
-                                 ext=XDRPositiveSize2D(pixels_to_EMU(int(x.width)), pixels_to_EMU(int(x.height))))
+        from openpyxl.drawing.spreadsheet_drawing import TwoCellAnchor
+        ox, oy = int(max(offx, 2)), int(max(offy, 2))
+        x.anchor = TwoCellAnchor(editAs="oneCell",
+            _from=AnchorMarker(col=1, colOff=pixels_to_EMU(ox), row=r-1, rowOff=pixels_to_EMU(oy)),
+            to=AnchorMarker(col=1, colOff=pixels_to_EMU(ox+int(x.width)), row=r-1, rowOff=pixels_to_EMU(oy+int(x.height))))
     else:
         ws.cell(r, 2, "—")
-ws.cell(H+2, 4).comment = Comment("Sản phẩm chưa có trên website ruoungoaicucminh.com – cần cập nhật giá.", "Báo giá")
+ws.cell(H+2, 4).comment = Comment("Sản phẩm chưa có trên ruoungoaicucminh.com. Giá và ảnh tham khảo từ winecity.vn (15/12/2026) – kiểm tra lại trước khi gửi.", "Báo giá")
 last = H + len(items); T = last + 1
 ws.merge_cells(f"A{T}:E{T}"); ws[f"A{T}"] = "TỔNG CỘNG"
 ws[f"F{T}"] = f"=SUM(F{H+1}:F{last})"; ws[f"F{T}"].number_format = money
@@ -108,7 +111,7 @@ for col in range(1, 7):
 ws.row_dimensions[T].height = 24
 
 notes = ["Ghi chú:",
- "• Đơn giá theo giá niêm yết trên website ruoungoaicucminh.com ngày 15/12/2026. Đơn số lượng lớn có giá sỉ, vui lòng liên hệ để được báo giá tốt nhất.",
+ "• Đơn giá áp dụng ngày 15/12/2026. Đơn số lượng lớn có giá sỉ, vui lòng liên hệ để được báo giá tốt nhất.",
  "• Hàng chính hãng, có xuất hóa đơn đầy đủ. Giao nhanh tại Đà Nẵng, giao hàng toàn quốc.",
  "• Mở cửa 7:00 – 22:00 mỗi ngày. Ngoài giờ, liên hệ Hotline/Zalo để được hỗ trợ.",
  "• Cách dùng: nhập số lượng vào cột \"Số lượng\" (ô vàng), cột Thành tiền và Tổng cộng tự tính. Có thể sửa trực tiếp đơn giá ở cột D.",
