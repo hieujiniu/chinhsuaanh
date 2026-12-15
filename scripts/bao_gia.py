@@ -3,18 +3,18 @@ import base64, io, sys
 from PIL import Image
 IMG = sys.argv[1]; OUT = sys.argv[2]
 items = [
- ("1671","La Chèvre d’Or Brandy XO – Dê Vàng","Brandy XO · Rượu linh vật",3500000),
- ("XR21","Johnnie Walker XR 21 Năm – Hộp quà Tết 2027","Blended Scotch Whisky 21 năm · 750ml · Hộp quà Tết 2027",3550000),
- ("2052","Mortlach 12YO – Hộp quà Tết 2027","Single Malt Scotch Whisky · Hộp quà Tết 2027",2500000),
- ("1810","Glenfiddich 18 Năm – Hộp quà Tết 2027","Single Malt Scotch Whisky · Hộp quà Tết 2027",2900000),
- ("752","Chivas 12 Box 2027","Chivas Regal 12 năm · 750ml · 40% · Hộp quà Tết 2027",800000),
- ("757","Chivas 18 Box Blue Signature 2027","Chivas Regal 18 năm Blue Signature · 750ml · 40% · Hộp quà Tết 2027",1980000),
- ("1252","Chivas 18 Box 2027","Chivas Regal 18 năm Gold Signature · Hộp quà Tết 2027",1670000),
- ("755","Chivas 21 Box 2027","Chivas Royal Salute 21 năm · 750ml · 40% · Hộp quà Tết 2027",3400000),
- ("2118","Johnnie Walker Red Label Box 2027","Blended Scotch Whisky · Hộp quà Tết 2027",440000),
- ("1522","Johnnie Walker Black Label Box 2027","Blended Scotch Whisky 12 năm · Hộp quà Tết 2027",770000),
- ("1900","Johnnie Walker Gold Label","Blended Scotch Whisky · Scotland",950000),
- ("1906","Johnnie Walker XR 19 Năm – Hộp quà Tết 2027","Blended Scotch Whisky · Hộp quà Tết 2027",2500000),
+ ("1671","La Chèvre d’Or Brandy XO – Dê Vàng","Brandy XO · Rượu linh vật",3300000),
+ ("XR21","Johnnie Walker XR 21 Năm – Hộp quà Tết 2027","Blended Scotch Whisky 21 năm · 750ml · Hộp quà Tết 2027",3400000),
+ ("2250","Singleton 18 – Hộp quà Tết 2027","Single Malt Scotch Whisky 18 năm · Hộp quà Tết 2027",3330000),
+ ("1810","Glenfiddich 18 Năm – Hộp quà Tết 2027","Single Malt Scotch Whisky · Hộp quà Tết 2027",2700000),
+ ("752","Chivas 12 Box 2027","Chivas Regal 12 năm · 750ml · 40% · Hộp quà Tết 2027",750000),
+ ("757","Chivas 18 Box Blue Signature 2027","Chivas Regal 18 năm Blue Signature · 750ml · 40% · Hộp quà Tết 2027",1880000),
+ ("1252","Chivas 18 Box 2027","Chivas Regal 18 năm Gold Signature · Hộp quà Tết 2027",1590000),
+ ("755","Chivas 21 Box 2027","Chivas Royal Salute 21 năm · 750ml · 40% · Hộp quà Tết 2027",3330000),
+ ("2118","Johnnie Walker Red Label Box 2027","Blended Scotch Whisky · Hộp quà Tết 2027",430000),
+ ("1522","Johnnie Walker Black Label Box 2027","Blended Scotch Whisky 12 năm · Hộp quà Tết 2027",740000),
+ ("1830","Johnnie Walker Gold Label Box 2027","Blended Scotch Whisky · Hộp quà Tết 2027",1300000),
+ ("1906","Johnnie Walker XR 19 Năm – Hộp quà Tết 2027","Blended Scotch Whisky · Hộp quà Tết 2027",2350000),
 ]
 def b64(path, size):
     im = Image.open(path).convert("RGB")

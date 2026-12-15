@@ -8,18 +8,18 @@ from openpyxl.comments import Comment
 IMG, OUT, TMP = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(TMP, exist_ok=True)
 items = [
- ("1671","La Chèvre d’Or Brandy XO – Dê Vàng","Brandy XO · Rượu linh vật",3500000),
- ("XR21","Johnnie Walker XR 21 Năm – Hộp quà Tết 2027","Blended Scotch Whisky 21 năm · 750ml · Hộp quà Tết 2027",3550000),
- ("2052","Mortlach 12YO – Hộp quà Tết 2027","Single Malt Scotch Whisky · Hộp quà Tết 2027",2500000),
- ("1810","Glenfiddich 18 Năm – Hộp quà Tết 2027","Single Malt Scotch Whisky · Hộp quà Tết 2027",2900000),
- ("752","Chivas 12 Box 2027","Chivas Regal 12 năm · 750ml · 40% · Hộp quà Tết 2027",800000),
- ("757","Chivas 18 Box Blue Signature 2027","Chivas Regal 18 năm Blue Signature · 750ml · 40% · Hộp quà Tết 2027",1980000),
- ("1252","Chivas 18 Box 2027","Chivas Regal 18 năm Gold Signature · Hộp quà Tết 2027",1670000),
- ("755","Chivas 21 Box 2027","Chivas Royal Salute 21 năm · 750ml · 40% · Hộp quà Tết 2027",3400000),
- ("2118","Johnnie Walker Red Label Box 2027","Blended Scotch Whisky · Hộp quà Tết 2027",440000),
- ("1522","Johnnie Walker Black Label Box 2027","Blended Scotch Whisky 12 năm · Hộp quà Tết 2027",770000),
- ("1900","Johnnie Walker Gold Label","Blended Scotch Whisky · Scotland",950000),
- ("1906","Johnnie Walker XR 19 Năm – Hộp quà Tết 2027","Blended Scotch Whisky · Hộp quà Tết 2027",2500000),
+ ("1671","La Chèvre d’Or Brandy XO – Dê Vàng","Brandy XO · Rượu linh vật",3300000),
+ ("XR21","Johnnie Walker XR 21 Năm – Hộp quà Tết 2027","Blended Scotch Whisky 21 năm · 750ml · Hộp quà Tết 2027",3400000),
+ ("2250","Singleton 18 – Hộp quà Tết 2027","Single Malt Scotch Whisky 18 năm · Hộp quà Tết 2027",3330000),
+ ("1810","Glenfiddich 18 Năm – Hộp quà Tết 2027","Single Malt Scotch Whisky · Hộp quà Tết 2027",2700000),
+ ("752","Chivas 12 Box 2027","Chivas Regal 12 năm · 750ml · 40% · Hộp quà Tết 2027",750000),
+ ("757","Chivas 18 Box Blue Signature 2027","Chivas Regal 18 năm Blue Signature · 750ml · 40% · Hộp quà Tết 2027",1880000),
+ ("1252","Chivas 18 Box 2027","Chivas Regal 18 năm Gold Signature · Hộp quà Tết 2027",1590000),
+ ("755","Chivas 21 Box 2027","Chivas Royal Salute 21 năm · 750ml · 40% · Hộp quà Tết 2027",3330000),
+ ("2118","Johnnie Walker Red Label Box 2027","Blended Scotch Whisky · Hộp quà Tết 2027",430000),
+ ("1522","Johnnie Walker Black Label Box 2027","Blended Scotch Whisky 12 năm · Hộp quà Tết 2027",740000),
+ ("1830","Johnnie Walker Gold Label Box 2027","Blended Scotch Whisky · Hộp quà Tết 2027",1300000),
+ ("1906","Johnnie Walker XR 19 Năm – Hộp quà Tết 2027","Blended Scotch Whisky · Hộp quà Tết 2027",2350000),
 ]
 RED, GOLD, CREAM = "8A1C1C", "E9CF8A", "FBF7EE"
 F = lambda **k: Font(name="Arial", **k)
@@ -101,7 +101,7 @@ for n, (pid, name, desc, price) in enumerate(items, 1):
             to=AnchorMarker(col=1, colOff=pixels_to_EMU(ox+int(x.width)), row=r-1, rowOff=pixels_to_EMU(oy+int(x.height))))
     else:
         ws.cell(r, 2, "—")
-ws.cell(H+2, 4).comment = Comment("Sản phẩm chưa có trên ruoungoaicucminh.com. Giá và ảnh tham khảo từ winecity.vn (15/12/2026) – kiểm tra lại trước khi gửi.", "Báo giá")
+ws.cell(H+2, 4).comment = Comment("Ảnh sản phẩm lấy từ winecity.vn (có watermark) – nên thay bằng ảnh shop tự chụp.", "Báo giá")
 last = H + len(items); T = last + 1
 ws.merge_cells(f"A{T}:E{T}"); ws[f"A{T}"] = "TỔNG CỘNG"
 ws[f"F{T}"] = f"=SUM(F{H+1}:F{last})"; ws[f"F{T}"].number_format = money
